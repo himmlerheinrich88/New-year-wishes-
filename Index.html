@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year Jaadu</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(135deg,#180016,#570044,#ff1493);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Arial,sans-serif;
+  color: white;
+  text-align: center;
+}
+
+.container {
+  z-index: 2;
+  padding: 20px;
+}
+
+h2 {
+  color: #ffc0cb;
+  letter-spacing: 5px;
+}
+
+h1 {
+  font-size: clamp(65px,15vw,120px);
+  color: #ffb6e6;
+  text-shadow: 0 0 15px #ff00aa,
+               0 0 35px #ff1493,
+               0 0 60px #ff69b4;
+  margin: 20px 0;
+}
+
+.name {
+  font-size: 48px;
+  font-weight: bold;
+  letter-spacing: 8px;
+  color: #fff;
+  text-shadow: 0 0 10px #ff00aa,
+               0 0 25px #ff1493,
+               0 0 45px #ff69b4;
+  animation: pulse 2s infinite alternate;
+}
+
+p {
+  margin-top: 20px;
+  font-size: 19px;
+  line-height: 1.6;
+}
+
+button {
+  margin-top: 25px;
+  padding: 14px 30px;
+  border: 2px solid white;
+  border-radius: 30px;
+  background: #ff1493;
+  color: white;
+  font-size: 18px;
+  box-shadow: 0 0 20px pink;
+}
+
+@keyframes pulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.1); }
+}
+
+.heart {
+  position: absolute;
+  bottom: -30px;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>✨ A NEW BEGINNING ✨</h2>
+
+  <h1>2027</h1>
+
+  <div class="name">JAADU 💗</div>
+
+  <p>
+    🎀 Happy New Year 🎀<br>
+    May your life always shine<br>
+    with happiness and magic!
+  </p>
+
+  <button onclick="alert('Happy New Year Jaadu! 💗🎆')">
+    Celebrate 🎆
+  </button>
+</div>
+
+<script>
+function hearts() {
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.innerHTML = "💗";
+  h.style.left = Math.random()*100 + "vw";
+  h.style.fontSize = (20+Math.random()*30)+"px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+}
+setInterval(hearts,300);
+</script>
+
+</body>
+</html>
